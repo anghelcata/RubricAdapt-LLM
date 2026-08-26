@@ -1,0 +1,116 @@
+{
+  "project": "RubricAdapt-LLM",
+  "prompt_version": "rubricadapt_analytic_v2",
+  "created_at": "2026-07-21T16:26:37",
+  "mode": "full",
+  "project_root": "D:\\RubricAdapt-LLM\\rubricadapt_llm",
+  "env_path": "D:\\RubricAdapt-LLM\\rubricadapt_llm\\.env",
+  "dataset_path": "D:\\RubricAdapt-LLM\\rubricadapt_llm\\data\\ML_100_students_final_clean_v3.json",
+  "output_path": "D:\\RubricAdapt-LLM\\rubricadapt_llm\\outputs\\inference\\rubricadapt_inference_full_20260721_162637.jsonl",
+  "resume_path": null,
+  "models": [
+    "qwen3:4b",
+    "qwen3:14b",
+    "gemma3:4b",
+    "gemma3:27b",
+    "llama3.1:8b",
+    "llama3.1:70b",
+    "phi4-mini:3.8b",
+    "phi4:14b"
+  ],
+  "rubrics": {
+    "rubric_a": {
+      "display_id": "A",
+      "committee": "E1-E2",
+      "technical": {
+        "accuracy": 3,
+        "clarity": 3,
+        "completeness": 2,
+        "terminology": 2
+      },
+      "argumentative": {
+        "clarity": 3,
+        "coherence": 3,
+        "originality": 2,
+        "dialecticality": 2
+      }
+    },
+    "rubric_b": {
+      "display_id": "B",
+      "committee": "E3-E4",
+      "technical": {
+        "accuracy": 3,
+        "clarity": 2,
+        "completeness": 3,
+        "terminology": 2
+      },
+      "argumentative": {
+        "clarity": 2,
+        "coherence": 3,
+        "originality": 2,
+        "dialecticality": 3
+      }
+    }
+  },
+  "criterion_definitions": {
+    "technical": {
+      "accuracy": "Conceptual and factual correctness in relation to the question, reference answer, expected content, and banned misconceptions.",
+      "clarity": "How understandable, precise, and clearly expressed the answer is.",
+      "completeness": "How sufficiently the answer covers the essential requirements and expected content of the question.",
+      "terminology": "Correct and appropriate use of technical terminology."
+    },
+    "argumentative": {
+      "clarity": "How clearly the answer states and explains its position.",
+      "coherence": "Logical organization and connection among claims, reasons, and conclusions.",
+      "originality": "Relevant reasoning beyond minimal agreement, disagreement, or generic restatement.",
+      "dialecticality": "Engagement with counterpoints, tensions, trade-offs, or competing considerations in the question."
+    }
+  },
+  "criterion_scoring_guidance": {
+    "technical": {
+      "accuracy": "Judge correctness independently of writing quality. Give partial credit when the answer contains a relevant correct idea despite important errors; use 0 only when it contains no correct, relevant content for the question.",
+      "clarity": "Judge understandability independently of factual correctness. A clearly expressed incorrect answer may still earn clarity points; use 0 only when no understandable claim can be assessed.",
+      "completeness": "Judge coverage of the essential requirements. One relevant essential element can earn partial credit even when most elements are missing; use 0 when no essential element is present.",
+      "terminology": "Judge the use of appropriate domain terms. Limited but correctly used terminology can earn partial credit; use 0 when relevant terminology is absent or entirely misused."
+    },
+    "argumentative": {
+      "clarity": "Judge whether a pro, con, or conditional position is discernible and understandable. A concise explicit position can earn partial credit even when its justification is weak; use 0 only when no position can be discerned or the answer is unintelligible.",
+      "coherence": "Judge logical connection among the position, conditions, reasons, and conclusion. A minimal but intelligible logical connection can earn partial credit; a bare stance with no connected reason may receive 0.",
+      "originality": "Judge relevant reasoning beyond a bare stance, generic assertion, or restatement. An unsupported condition alone does not necessarily demonstrate originality.",
+      "dialecticality": "Judge explicit engagement with a counterpoint, risk, tension, trade-off, or competing consideration. Merely adding conditions without recognizing a competing concern does not necessarily demonstrate dialecticality."
+    }
+  },
+  "score_level_anchors": {
+    "2": [
+      "0 = not demonstrated: no relevant, assessable evidence for the criterion",
+      "1 = partly demonstrated: some relevant evidence, but with an important weakness, error, or omission",
+      "2 = fully demonstrated: strong and sufficient evidence for the criterion, with at most minor limitations"
+    ],
+    "3": [
+      "0 = not demonstrated: no relevant, assessable evidence for the criterion",
+      "1 = minimally demonstrated: a recognizable but weak or limited attempt, with major errors or omissions",
+      "2 = substantially demonstrated: meaningful and mostly adequate evidence, with an important limitation",
+      "3 = fully demonstrated: strong, sufficient, and well-executed evidence, with at most minor limitations"
+    ]
+  },
+  "selected_answer_count": 1000,
+  "total_tasks": 16000,
+  "ollama_host": "http://localhost:11434",
+  "llm_options": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 40,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  },
+  "timeout_seconds": 3600.0,
+  "max_retries": 2,
+  "retry_sleep_seconds": 5.0,
+  "keep_alive": "30m",
+  "think": false,
+  "use_json_schema": true,
+  "progress_every": 1,
+  "save_prompt_text": true,
+  "save_raw_response": true
+}
